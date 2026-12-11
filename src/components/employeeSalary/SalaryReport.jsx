@@ -301,6 +301,18 @@ const SalaryReport = () => {
     //   render: (text) => <strong>{formattedAmount(text)}</strong>,
     // },
     {
+      title: '"PF"  (25%)',
+      dataIndex: 'pfAmount',
+      key: 'pfAmount',
+      width: 120,
+    },
+    {
+      title: '"ESI" (4%)',
+      dataIndex: 'esiAmount',
+      key: 'esiAmount',
+      width: 120,
+    },
+    {
       title: 'Employee "PF" Contribution (12%)',
       dataIndex: 'employeePf',
       key: 'employeePf',
@@ -313,17 +325,29 @@ const SalaryReport = () => {
       width: 120,
     },
     {
-      title: 'PF Amount (13%)',
-      dataIndex: 'pfAmount',
-      key: 'pfAmount',
+      title: 'Employer "PF" Contribution (13%)',
+      dataIndex: 'employeePf',
+      key: 'employeePf',
       width: 120,
     },
     {
       title: 'Employer "ESI" Contribution (3.25%)',
-      dataIndex: 'employerEsi',
-      key: 'employerEsi',
+      dataIndex: 'employeeEsi',
+      key: 'employeeEsi',
       width: 120,
     },
+    // {
+    //   title: 'PF Amount (13%)',
+    //   dataIndex: 'pfAmount',
+    //   key: 'pfAmount',
+    //   width: 120,
+    // },
+    // {
+    //   title: 'Employer "ESI" Contribution (3.25%)',
+    //   dataIndex: 'employerEsi',
+    //   key: 'employerEsi',
+    //   width: 120,
+    // },
     {
       title: 'BASIC SALARY',
       dataIndex: 'basicSalary',
@@ -396,13 +420,13 @@ const SalaryReport = () => {
       key: 'totalDuties',
       width: 120,
     },
-    {
-      title: 'DAY SALARY',
-      dataIndex: 'perDaySalary',
-      key: 'perDaySalary',
-      width: 120,
-      render: (text) => <strong>{formattedAmount(text ?? '')}</strong>,
-    },
+    // {
+    //   title: 'DAY SALARY',
+    //   dataIndex: 'perDaySalary',
+    //   key: 'perDaySalary',
+    //   width: 120,
+    //   render: (text) => <strong>{formattedAmount(text ?? '')}</strong>,
+    // },
     {
       title: 'GROSS SALARY',
       dataIndex: 'grossSalary',
@@ -545,6 +569,14 @@ const SalaryReport = () => {
       Header: 'Month',
     },
     {
+      accessor: 'employerPf',
+      Header: 'Employer "PF" Contribution (13%)',
+    },
+    {
+      accessor: 'employerEsi',
+      Header: 'Employer "ESI" Contribution (3.25%)',
+    },
+    {
       accessor: 'employeePf',
       Header: 'Employee "PF" Contribution (12%)',
     },
@@ -554,11 +586,11 @@ const SalaryReport = () => {
     },
     {
       accessor: 'pfAmount',
-      Header: 'PF Amount (13%)',
+      Header: 'PF Amount (25%)',
     },
     {
-      accessor: 'employerEsi',
-      Header: 'Employer "ESI" Contribution (3.25%)',
+      accessor: 'esiAmount',
+      Header: 'ESI Amount (4%)',
     },
     {
       accessor: 'basicSalary',
@@ -581,10 +613,10 @@ const SalaryReport = () => {
       accessor: 'totalDuties',
       Header: 'TOTAL DUTIES',
     },
-    {
-      accessor: 'perDaySalary',
-      Header: 'DAY SALARY',
-    },
+    // {
+    //   accessor: 'perDaySalary',
+    //   Header: 'DAY SALARY',
+    // },
 
     {
       accessor: 'grossSalary',
